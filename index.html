@@ -226,6 +226,28 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);font-weight:800;margin-bottom:26px}
 .cred .ic{width:46px;height:46px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:rgba(201,165,92,.1);color:var(--gold2);font-family:'Playfair Display',serif;font-weight:800}
 .cred b{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
 .cred span{font-size:.76rem;color:var(--mute)}
+
+.lg{flex:none;display:grid;place-items:center;min-width:58px;height:58px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.lg img{display:block;height:38px;width:auto;max-width:112px;object-fit:contain}
+.lg.sm{min-width:46px;height:46px;padding:7px 10px;border-radius:12px}.lg.sm img{height:28px}
+.who{display:flex;gap:18px;align-items:center}
+.job .head{margin:16px 0 14px;color:#d7deee;font-size:.98rem}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kp div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kp b{display:block;font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--gold2);line-height:1.1}.kp span{font-size:.76rem;color:var(--mute)}
+.job ul{margin-top:16px}
+.srow{display:grid;grid-template-columns:70px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.srow:last-of-type{border-bottom:1px solid var(--line)}
+.srow .n{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--gold);font-weight:800;line-height:1}
+.srow h3{font-family:Inter;font-size:1.25rem;font-weight:600;margin-bottom:4px}
+.srow .sk{color:var(--mute);font-size:.92rem}.srow .sk i{color:var(--gold);font-style:normal;margin:0 6px}
+.srow .pf{text-align:right;min-width:180px}.srow .pf b{display:block;font-family:'Playfair Display',serif;font-size:2.1rem;color:var(--gold2);line-height:1}.srow .pf span{font-size:.76rem;color:var(--mute)}
+.strip{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:.8rem}
+.strip b{letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;color:var(--gold);margin-right:6px}
+.strip span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:#d7deee}
+.grp{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:34px 0 -26px}
+.cred .lg{margin:0 auto 14px;width:max-content}
+@media(max-width:800px){.srow{grid-template-columns:50px 1fr}.srow .pf{grid-column:2;text-align:left}.kp{grid-template-columns:1fr}}
 @media(max-width:900px){.creds{grid-template-columns:1fr 1fr}}
 
 /* CONTACT */
@@ -262,8 +284,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-si
     <div class="portrait">
       <div class="ring r2"></div><div class="ring"></div>
       <img src="assets/jahangir.jpg" alt="Portrait of Jahangir Alam">
-      <div class="badge b1"><b>30%</b>learning cost avoided</div>
-      <div class="badge b2"><b>NPS 49</b>AI literacy program</div>
     </div>
   </div>
   <div class="scroll"></div>
@@ -352,7 +372,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-si
   <div class="arc reveal"><svg id="arc" viewBox="0 0 1100 250"></svg></div>
 
   <div class="timeline">
-    <div class="job reveal collapsed"><div class="top"><div><h3>Global IT Talent Development &amp; AI Enablement (Head of L&amp;D scope)</h3><div class="co">Qualcomm · Hyderabad</div></div><div class="when">Mar 2020 — Present</div></div>
+    <div class="job reveal collapsed"><div class="top"><div class="who"><span class="lg"><img src="assets/logos/qualcomm.svg" alt="Qualcomm" loading="lazy"></span><div><h3>Global IT Talent Development &amp; AI Enablement (Head of L&amp;D scope)</h3><div class="co">Qualcomm · Hyderabad</div></div></div><div class="when">Mar 2020 — Present</div></div>
+      <p class="head">Leads learning strategy and AI upskilling for a 2,000+ strong global IT organisation.</p><div class="kp"><div><b>64%</b><span>AI literacy enrolment</span></div><div><b>30%</b><span>cost avoidance</span></div><div><b>33%</b><span>faster proficiency</span></div></div>
       <ul>
         <li>Direct learning strategy for 2,000+ IT employees across four geographies, aligning capability with business and technology priorities.</li>
         <li>Manage learning spend across 8 vendors, achieving 30% cost avoidance through internal delivery and license governance.</li>
@@ -362,14 +383,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-si
         <li>Built a role-based capability framework linking proficiency, assessments, certifications and pathways; prototyped AI skills intelligence with Claude Code.</li><li>Built a unified talent dashboard that cut L&amp;D reporting time by 40%.</li>
         <li>Established the Knowledge Sharing CoE for a 50K+ workforce and 115 mentor-mentee pairs (85% completed development plans).</li>
       </ul><button class="more">Show all highlights</button></div>
-    <div class="job reveal collapsed"><div class="top"><div><h3>L&amp;D Manager, Management Consulting (Digital Strategy)</h3><div class="co">Cognizant · Hyderabad</div></div><div class="when">Sep 2016 — Feb 2020</div></div>
+    <div class="job reveal collapsed"><div class="top"><div class="who"><span class="lg"><img src="assets/logos/cognizant.svg" alt="Cognizant" loading="lazy"></span><div><h3>L&amp;D Manager, Management Consulting (Digital Strategy)</h3><div class="co">Cognizant · Hyderabad</div></div></div><div class="when">Sep 2016 — Feb 2020</div></div>
+      <p class="head">Led change and learning for enterprise ERP and digital transformations.</p><div class="kp"><div><b>250K+</b><span>employees in change scope</span></div><div><b>2,500+</b><span>ERP users trained</span></div><div><b>−42%</b><span>support tickets</span></div></div>
       <ul>
         <li>Led change strategy for transformation initiatives impacting 250K+ employees: stakeholder analysis, impact assessments, workforce readiness.</li>
         <li>Led learning strategy and delivery for WPP’s Deltek Maconomy ERP rollout: 2,500+ users, 19 operating companies.</li>
         <li>Built role-based pathways and WalkMe simulations; redesigned SAP finance workflows, cutting support tickets 42%.</li>
         <li>Created a Knowledge Management repository that reduced information search time by 25%.</li>
       </ul><button class="more">Show all highlights</button></div>
-    <div class="job reveal collapsed"><div class="top"><div><h3>Senior L&amp;D Consultant, Management Consulting</h3><div class="co">Accenture · Gurugram</div></div><div class="when">Oct 2010 — Sep 2016</div></div>
+    <div class="job reveal collapsed"><div class="top"><div class="who"><span class="lg"><img src="assets/logos/accenture.svg" alt="Accenture" loading="lazy"></span><div><h3>Senior L&amp;D Consultant, Management Consulting</h3><div class="co">Accenture · Gurugram</div></div></div><div class="when">Oct 2010 — Sep 2016</div></div>
+      <p class="head">Built e-learning at scale and led training for global SAP transformations.</p><div class="kp"><div><b>200K+</b><span>learners served</span></div><div><b>8</b><span>designers led</span></div><div><b>−92%</b><span>impact analysis time</span></div></div>
       <ul>
         <li>Led an 8-person instructional design team building e-learning for Accenture Academy, serving 200,000+ learners.</li>
         <li>Onsite Training Lead on a 12-month SAP transformation at Johns Hopkins Aramco Healthcare, Saudi Arabia.</li>
@@ -378,28 +401,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-si
         <li>Automated change impact analysis for EDF Energy, cutting it 92%, from 2 hours to 10 minutes.</li>
       </ul><button class="more">Show all highlights</button></div>
     <div class="earlier reveal">
-      <div class="job"><div class="top"><div><h3>Senior Instructional Designer</h3><div class="co">NIIT · New Delhi</div></div><div class="when">2007 — 2010</div></div><ul><li>Designed curricula and ILT, WBT, simulations and video for client needs.</li></ul></div>
-      <div class="job"><div class="top"><div><h3>Senior Technical Support Specialist</h3><div class="co">IBM · Gurugram</div></div><div class="when">2005 — 2007</div></div><ul><li>Technical support, then operational reporting and performance tracking.</li></ul></div>
+      <div class="job"><div class="top"><div class="who"><span class="lg sm"><img src="assets/logos/niit.png" alt="NIIT" loading="lazy"></span><div><h3>Senior Instructional Designer</h3><div class="co">NIIT · New Delhi</div></div></div><div class="when">2007 — 2010</div></div><ul><li>Designed curricula and ILT, WBT, simulations and video for client needs.</li></ul></div>
+      <div class="job"><div class="top"><div class="who"><span class="lg sm"><img src="assets/logos/ibm.svg" alt="IBM" loading="lazy"></span><div><h3>Senior Technical Support Specialist</h3><div class="co">IBM · Gurugram</div></div></div><div class="when">2005 — 2007</div></div><ul><li>Technical support, then operational reporting and performance tracking.</li></ul></div>
     </div>
   </div>
 </div></section>
 
 <section id="skills" style="background:var(--bg2)"><div class="wrap">
   <div class="reveal"><div class="eyebrow">Skills &amp; Credentials</div><h2>What I bring to <em>the table.</em></h2></div>
-  <div class="skill-grid reveal">
-    <div class="skill"><h3>Strategy &amp; Leadership</h3><div class="tools"><span>L&amp;D Strategy</span><span>Enterprise Learning Transformation</span><span>Talent Development</span><span>Workforce Capability Development</span><span>Organizational Development</span><span>Change Management</span><span>Leadership Development</span><span>Stakeholder Management</span><span>Global Team Leadership</span><span>Budget &amp; Vendor Management</span><span>Strategic Consulting</span></div></div>
-    <div class="skill"><h3>AI, Skills &amp; Analytics</h3><div class="tools"><span>AI Upskilling Strategy</span><span>AI-Enabled Skills Intelligence</span><span>Skills-Based Talent Management</span><span>Competency Mapping</span><span>Learning Needs Analysis</span><span>Learning Effectiveness Measurement</span><span>Learning Analytics</span><span>Digital Learning Strategy</span><span>Employee Engagement</span></div></div>
-    <div class="skill"><h3>Tools &amp; Methods</h3><div class="sub">AI</div><div class="tools"><span>Claude Code</span><span>Microsoft Copilot</span><span>ChatGPT</span></div><div class="sub">Learning platforms</div><div class="tools"><span>Workday Learning</span><span>Degreed</span></div><div class="sub">Design &amp; adoption</div><div class="tools"><span>Articulate Storyline</span><span>Adobe Captivate</span><span>WalkMe</span></div><div class="sub">Analytics</div><div class="tools"><span>Power BI</span></div><div class="sub">Methodologies</div><div class="tools"><span>ADDIE</span><span>Agile Learning Design</span><span>Kirkpatrick</span><span>Microlearning</span><span>Blended Learning</span><span>Knowledge Management</span></div></div>
-  </div>
-  <div class="creds reveal">
-    <div class="cred"><div class="ic">P</div><b>Prosci Change Management</b><span>Certification</span></div>
-    <div class="cred"><div class="ic">C</div><b>Certified L&amp;D Manager</b><span>Middle Earth HR</span></div>
-    <div class="cred"><div class="ic">G</div><b>Google AI Professional</b><span>Certificate · Coursera</span></div>
-    <div class="cred"><div class="ic">L</div><b>Generative AI for Leaders</b><span>Certificate · Coursera</span></div>
-    <div class="cred"><div class="ic">A</div><b>AI Fluency: Framework &amp; Foundations</b><span>Anthropic</span></div>
-    <div class="cred"><div class="ic">Q</div><b>AI Upskilling: Technical Foundations</b><span>Qualcomm</span></div>
-    <div class="cred"><div class="ic">M</div><b>Managing the Qualcomm Way</b><span>Qualcomm Leadership Program</span></div>
-    <div class="cred"><div class="ic">S</div><b>Certified SAFe 5 Agilist</b><span>Scaled Agile, Inc.</span></div>
+  <div class="reveal" style="margin-top:40px"><div class="srow"><div class="n">01</div><div><h3>Lead learning strategy</h3><div class="sk">L&amp;D strategy<i>·</i>Budget &amp; vendor management<i>·</i>Global team leadership</div></div><div class="pf"><b>30%</b><span>cost avoidance, 8 vendors</span></div></div><div class="srow"><div class="n">02</div><div><h3>Drive change &amp; capability</h3><div class="sk">Change management<i>·</i>Stakeholder management<i>·</i>Leadership development</div></div><div class="pf"><b>250K+</b><span>employees in change scope</span></div></div><div class="srow"><div class="n">03</div><div><h3>Enable AI adoption</h3><div class="sk">AI upskilling<i>·</i>Skills-based talent management<i>·</i>Skills intelligence</div></div><div class="pf"><b>64%</b><span>enrolment · 25 AI champions</span></div></div><div class="srow"><div class="n">04</div><div><h3>Prove business impact</h3><div class="sk">Learning analytics<i>·</i>Competency mapping<i>·</i>Effectiveness measurement</div></div><div class="pf"><b>−40%</b><span>reporting time</span></div></div><div class="strip"><b>Toolkit</b><span>Claude Code</span><span>Copilot</span><span>Workday Learning</span><span>Degreed</span><span>Power BI</span><span>WalkMe</span><span>Storyline</span><span>ADDIE · Agile</span></div></div>
+  <div class="reveal"><div class="grp">Change &amp; leadership</div><div class="creds"><div class="cred"><span class="lg"><img src="assets/logos/prosci.png" alt="Prosci" loading="lazy"></span><b>Prosci Change Management</b><span>Certification</span></div><div class="cred"><span class="lg"><img src="assets/logos/qualcomm.svg" alt="Qualcomm" loading="lazy"></span><b>Managing the Qualcomm Way</b><span>Qualcomm Leadership Program</span></div><div class="cred"><span class="lg"><img src="assets/logos/mehr.webp" alt="Middle Earth HR" loading="lazy"></span><b>Certified L&amp;D Manager</b><span>Middle Earth HR</span></div><div class="cred"><span class="lg"><img src="assets/logos/safe.png" alt="Scaled Agile" loading="lazy"></span><b>Certified SAFe 5 Agilist</b><span>Scaled Agile, Inc.</span></div></div><div class="grp">AI</div><div class="creds"><div class="cred"><span class="lg"><img src="assets/logos/google.svg" alt="Google" loading="lazy"></span><b>Google AI Professional</b><span>Certificate · Coursera</span></div><div class="cred"><span class="lg"><img src="assets/logos/coursera.svg" alt="Coursera" loading="lazy"></span><b>Generative AI for Leaders</b><span>Certificate · Coursera</span></div><div class="cred"><span class="lg"><img src="assets/logos/anthropic.svg" alt="Anthropic" loading="lazy"></span><b>AI Fluency: Framework &amp; Foundations</b><span>Anthropic</span></div><div class="cred"><span class="lg"><img src="assets/logos/qualcomm.svg" alt="Qualcomm" loading="lazy"></span><b>AI Upskilling: Technical Foundations</b><span>Qualcomm</span></div></div></div>
   </div></section>
 
 <section id="contact"><div class="wrap reveal">
