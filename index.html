@@ -248,6 +248,22 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);font-weight:800;margin-bottom:26px}
 .grp{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:34px 0 -26px}
 .cred .lg{margin:0 auto 14px;width:max-content}
 @media(max-width:800px){.srow{grid-template-columns:50px 1fr}.srow .pf{grid-column:2;text-align:left}.kp{grid-template-columns:1fr}}
+
+.jrn{margin-top:40px;padding:10px 0 0}
+.rise{position:relative;height:340px}
+.rise svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pt{position:absolute;transform:translate(-50%,0);text-align:center;width:170px;line-height:1.35}
+.pt b{display:block;font-size:1.02rem;font-weight:600;margin-top:20px}
+.pt span{display:block;font-size:.82rem;color:var(--mute)}
+.pt.now b{color:var(--gold2)}
+.goal{position:absolute;right:0;top:-52px;text-align:right}
+.goal b{display:block;font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold2)}.goal span{font-size:.78rem;color:var(--mute)}
+.jrn .draw{stroke-dasharray:1400;stroke-dashoffset:1400}
+.jrn .fade{opacity:0}
+.jrn.in .draw{animation:jd 2.2s .2s ease-out forwards}
+.jrn.in .fade{animation:jf 1.2s 1.2s forwards}
+@keyframes jd{to{stroke-dashoffset:0}}@keyframes jf{to{opacity:1}}
+@media(max-width:700px){.rise{height:300px}.pt{width:90px}.pt b{font-size:.85rem}.pt span{display:none}.pt span:last-child{display:block}.goal{display:none}}
 @media(max-width:900px){.creds{grid-template-columns:1fr 1fr}}
 
 /* CONTACT */
@@ -369,10 +385,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-si
 
 <section id="experience"><div class="wrap">
   <div class="reveal"><div class="eyebrow">Experience</div><h2>A career built across <em>learning, consulting and change.</em></h2></div>
-  <div class="arc reveal"><svg id="arc" viewBox="0 0 1100 250"></svg></div>
+  <div class="jrn reveal">
+<div class="rise"><svg viewBox="0 0 1000 340" preserveAspectRatio="none" id="sv"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#e6c98a"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a55c" stop-opacity=".22"/><stop offset="1" stop-color="#c9a55c" stop-opacity="0"/></linearGradient></defs><g stroke="rgba(255,255,255,.05)"><line x1="0" x2="1000" y1="100" y2="100"/><line x1="0" x2="1000" y1="180" y2="180"/><line x1="0" x2="1000" y1="260" y2="260"/></g><path class="fade" d="M100,260 C190,258 220,226 280,222 S400,196 460,178 S580,150 640,128 S760,90 820,70 L820,300 L100,300 Z" fill="url(#a)"/><path class="draw" d="M100,260 C190,258 220,226 280,222 S400,196 460,178 S580,150 640,128 S760,90 820,70" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 8px rgba(201,165,92,.5))"/><path class="fade" d="M820,70 C880,52 920,34 960,14" fill="none" stroke="#c9a55c" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="pt" style="left:10%;top:252px"><div class="dot" style="width:16px;height:16px;margin:0 auto;border-radius:50%;background:#0a1428;border:3px solid #c9a55c;"></div><b>IBM</b><span>Senior Technical Support Specialist</span><span style="color:#c9a55c;font-size:.74rem;margin-top:2px">2005</span></div><div class="pt" style="left:28%;top:214px"><div class="dot" style="width:16px;height:16px;margin:0 auto;border-radius:50%;background:#0a1428;border:3px solid #c9a55c;"></div><b>NIIT</b><span>Senior Instructional Designer</span><span style="color:#c9a55c;font-size:.74rem;margin-top:2px">2007</span></div><div class="pt" style="left:46%;top:170px"><div class="dot" style="width:16px;height:16px;margin:0 auto;border-radius:50%;background:#0a1428;border:3px solid #c9a55c;"></div><b>Accenture</b><span>Senior L&amp;D Consultant</span><span style="color:#c9a55c;font-size:.74rem;margin-top:2px">2010</span></div><div class="pt" style="left:64%;top:120px"><div class="dot" style="width:16px;height:16px;margin:0 auto;border-radius:50%;background:#0a1428;border:3px solid #c9a55c;"></div><b>Cognizant</b><span>L&amp;D Manager</span><span style="color:#c9a55c;font-size:.74rem;margin-top:2px">2016</span></div><div class="pt now" style="left:82%;top:62px"><div class="dot" style="width:16px;height:16px;margin:0 auto;border-radius:50%;background:#c9a55c;border:3px solid #c9a55c;box-shadow:0 0 0 8px rgba(201,165,92,.18)"></div><b>Qualcomm</b><span>Talent Development Lead, Global IT</span><span style="color:#c9a55c;font-size:.74rem;margin-top:2px">2020</span></div><div class="goal fade"><b>★ Head / Director of L&amp;D</b><span>where this is heading</span></div></div>
+</div>
 
   <div class="timeline">
-    <div class="job reveal collapsed"><div class="top"><div class="who"><span class="lg"><img src="assets/logos/qualcomm.svg" alt="Qualcomm" loading="lazy"></span><div><h3>Global IT Talent Development &amp; AI Enablement (Head of L&amp;D scope)</h3><div class="co">Qualcomm · Hyderabad</div></div></div><div class="when">Mar 2020 — Present</div></div>
+    <div class="job reveal collapsed"><div class="top"><div class="who"><span class="lg"><img src="assets/logos/qualcomm.svg" alt="Qualcomm" loading="lazy"></span><div><h3>Talent Development Lead, Global IT (Head of L&amp;D scope)</h3><div class="co">Qualcomm · Hyderabad</div></div></div><div class="when">Mar 2020 — Present</div></div>
       <p class="head">Leads learning strategy and AI upskilling for a 2,000+ strong global IT organisation.</p><div class="kp"><div><b>64%</b><span>AI literacy enrolment</span></div><div><b>30%</b><span>cost avoidance</span></div><div><b>33%</b><span>faster proficiency</span></div></div>
       <ul>
         <li>Direct learning strategy for 2,000+ IT employees across four geographies, aligning capability with business and technology priorities.</li>
