@@ -22,10 +22,11 @@
 <meta name="robots" content="index, follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jahangir Alam","jobTitle":"Head of Learning & Development","description":"Learning and Talent Development leader with 19+ years of experience in enterprise learning strategy, AI upskilling and workforce transformation.","url":"https://jahangir989.github.io/","image":"https://jahangir989.github.io/assets/jahangir.jpg","worksFor":{"@type":"Organization","name":"Qualcomm"},"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/jahangir989/"],"knowsAbout":["Learning and Development","AI Upskilling","Talent Development","Change Management","Skills-Based Workforce Planning","Learning Analytics"]}</script>
 <meta name="theme-color" content="#0a1428">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/Inter-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:500 700;font-display:swap;src:url(assets/fonts/PlayfairDisplay-italic.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/PlayfairDisplay-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
 :root{
   --bg:#0a1428; --bg2:#0e1b36; --panel:#111f3d; --line:rgba(255,255,255,.09);
   --gold:#c9a55c; --gold2:#e6c98a; --ink:#f4efe4; --mute:#9aa7c0; --blue:#4f8cff; --teal:#3fd0c9;
@@ -84,6 +85,7 @@ h1{font-size:clamp(2.6rem,6vw,4.7rem);font-weight:800;margin-bottom:26px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.portrait{order:-1;width:240px;transform:none}.badge.b1{left:-20px}.badge.b2{right:-20px}}
 .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:1;width:22px;height:36px;border:1.5px solid var(--mute);border-radius:12px;opacity:.6}
 .scroll:after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;margin-left:-1.5px;background:var(--gold);border-radius:2px;animation:sc 1.8s infinite}
+@media(max-height:780px){.scroll{display:none}}
 @keyframes sc{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
 
 /* STATS */
