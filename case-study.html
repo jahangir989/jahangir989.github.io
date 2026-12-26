@@ -44,6 +44,20 @@ h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;margin-bottom:22px}
 .step:not(:last-child):after{content:"→";position:absolute;right:-14px;top:50%;color:var(--gold);z-index:2}
 .step b{display:block;margin-bottom:6px}.step span{font-size:.84rem;color:var(--mute)}
 @media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}.step:after{display:none}}
+/* walkthrough */
+.pipe .step{cursor:pointer;transition:.25s;font:inherit;text-align:left;color:inherit}
+.step:hover,.step.on{border-color:var(--gold);background:rgba(201,165,92,.08)}
+.step.on:before{text-shadow:0 0 18px rgba(201,165,92,.6)}
+.walk{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.walk-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.walk h3{font-family:Inter;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.walk .cap{color:#c4cde0;font-size:.94rem;margin:6px 0 18px;min-height:3em}
+.pbtn{background:none;border:1px solid var(--gold);color:var(--gold2);padding:8px 18px;border-radius:999px;font:600 .8rem Inter;cursor:pointer}.pbtn:hover{background:rgba(201,165,92,.1)}
+.wv{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}@media(max-width:700px){.wv{grid-template-columns:1fr}}
+.wv .row{animation:in .5s both}
+.wv .track .c{width:0}
+.chipx{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;color:var(--gold2);margin:0 6px 8px 0}
+.dots{display:flex;gap:8px;margin-top:18px}.dots i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.08);transition:.3s}.dots i.on{background:var(--gold)}
 /* demo */
 .demo{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .demo-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
@@ -101,10 +115,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 <section style="background:var(--bg2)"><div class="wrap">
   <div class="eyebrow">How it works</div><h2>Four steps, <em>one loop.</em></h2>
   <div class="pipe">
-    <div class="step"><b>Map</b><span>Roles, skills and proficiency levels in a single framework.</span></div>
-    <div class="step"><b>Assess</b><span>Capture current proficiency through assessments and certifications.</span></div>
-    <div class="step"><b>Identify gaps</b><span>Compare current with target capability by role and team.</span></div>
-    <div class="step"><b>Recommend</b><span>Match each gap to curated learning pathways and track progress.</span></div>
+    <div class="step" data-i="0" tabindex="0" role="button"><b>Map</b><span>Roles, skills and proficiency levels in a single framework.</span></div>
+    <div class="step" data-i="1" tabindex="0" role="button"><b>Assess</b><span>Capture current proficiency through assessments and certifications.</span></div>
+    <div class="step" data-i="2" tabindex="0" role="button"><b>Identify gaps</b><span>Compare current with target capability by role and team.</span></div>
+    <div class="step" data-i="3" tabindex="0" role="button"><b>Recommend</b><span>Match each gap to curated learning pathways and track progress.</span></div>
+  </div>
+  <div class="walk">
+    <div class="walk-top"><h3 id="wt">Click a step, or watch the loop</h3><button class="pbtn" id="play">▶ Play walkthrough</button></div>
+    <p class="cap" id="wc">Each step is shown with the same sample role as the demo below. Pick a step to see what the system does with the data.</p>
+    <div class="wv" id="wv"></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   </div>
 </div></section>
 
@@ -138,7 +158,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 <div class="cta"><div class="wrap">
   <h2>Want to talk about <em>skills-based talent strategy?</em></h2>
   <a class="btn" href="https://www.linkedin.com/in/jahangir989/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-  <a class="btn g" href="assets/Jahangir_Alam_CV.pdf" download>Download CV ↓</a>
 </div></div>
 <footer>© <span id="yr"></span> Jahangir Alam · This page uses only illustrative sample data.</footer>
 
@@ -167,6 +186,31 @@ function render(){
  document.getElementById('recs').innerHTML=gaps.map((x,i)=>`<div class="rec" style="animation-delay:${i*.12}s"><i>${i+1}</i><div><b>${d.p[x.s]}</b><span>Closes: ${x.s} · ${x.c} → ${x.t}</span></div></div>`).join('')||'<p>No gaps: nominate for stretch assignments.</p>';
 }
 render();
+/* walkthrough */
+const WT=[['1 · Map','The role is defined once: the skills that matter and the target proficiency (0–5) for each. Gold chips show the target level.'],
+['2 · Assess','Assessments and certifications place the employee on the same scale. Bars fill to the current level.'],
+['3 · Identify gaps','Current is compared with target. The biggest gaps rise to the top and are colour-coded.'],
+['4 · Recommend','Each gap is matched to a curated pathway, largest gap first. This is the learner’s next-step plan.']];
+let ws=-1,wtimer=null;
+function walk(i){
+ ws=i;const d=roles[cur];
+ document.querySelectorAll('.step').forEach((e,k)=>e.classList.toggle('on',k===i));
+ document.querySelectorAll('#dots i').forEach((e,k)=>e.classList.toggle('on',k<=i));
+ document.getElementById('wt').textContent=WT[i][0]+' · '+cur;
+ document.getElementById('wc').textContent=WT[i][1];
+ const items=d.s.map((s,k)=>({s,t:d.t[k],c:d.c[k],g:d.t[k]-d.c[k]}));
+ const sorted=[...items].sort((a,b)=>b.g-a.g);let h='';
+ if(i===0)h=items.map(x=>`<span class="chipx">${x.s} · target ${x.t}</span>`).join('');
+ if(i===1)h=items.map((x,k)=>`<div class="row" style="animation-delay:${k*.08}s"><div class="h"><span>${x.s}</span><span class="g">Level ${x.c}</span></div><div class="track"><div class="c" data-w="${x.c*20}"></div></div></div>`).join('');
+ if(i===2)h=sorted.map((x,k)=>`<div class="row" style="animation-delay:${k*.08}s"><div class="h"><span>${x.s}</span><span class="g ${x.g>=2?'gap-hi':x.g==1?'gap-mid':'gap-ok'}">${x.g>0?'Gap '+x.g:'On target'}</span></div><div class="track"><div class="c" data-w="${x.c*20}"></div><div class="t" style="left:${x.t*20}%"></div></div></div>`).join('');
+ if(i===3)h=sorted.filter(x=>x.g>0).slice(0,3).map((x,k)=>`<div class="rec" style="animation-delay:${k*.15}s"><i>${k+1}</i><div><b>${d.p[x.s]}</b><span>Closes: ${x.s} · ${x.c} → ${x.t}</span></div></div>`).join('');
+ const wv=document.getElementById('wv');wv.innerHTML=h;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>wv.querySelectorAll('.c[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+}
+function stopPlay(){clearInterval(wtimer);wtimer=null;document.getElementById('play').textContent='▶ Play walkthrough'}
+document.querySelectorAll('.step').forEach(e=>{const go=()=>{stopPlay();walk(+e.dataset.i)};e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}});
+document.getElementById('play').onclick=()=>{if(wtimer){stopPlay();return}document.getElementById('play').textContent='❚❚ Pause';walk(ws>=3||ws<0?0:ws+1);wtimer=setInterval(()=>{if(ws>=3){stopPlay();return}walk(ws+1)},3200)};
+const _r=render;render=function(){_r();if(ws>=0)walk(ws)};
 </script>
 </body>
 </html>
