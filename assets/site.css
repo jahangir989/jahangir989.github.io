@@ -143,6 +143,14 @@ a.line .mk:before,a.line .mk:after{display:none}
 .prose p+p{margin-top:18px}
 
 /* experience */
+/* career timeline: each bar is as long as the time in the role (--y = years) */
+.timeline{display:flex;gap:4px;list-style:none;margin:0 0 56px}
+.timeline li{--c:rgba(var(--tint),.35);position:relative;flex:var(--y) 1 0;min-width:0;padding-right:12px}
+.timeline .now{--c:var(--accent)}
+.timeline .yr{display:block;color:var(--mute);font-size:.94rem;padding-bottom:10px}
+.timeline li:before{content:"";position:absolute;left:0;right:0;top:34px;height:10px;background:var(--c)}
+.timeline b{display:block;margin-top:24px;font:600 1.15rem/1.25 var(--head)}
+.timeline .ph{display:block;color:var(--text2);font-size:.94rem;line-height:1.4;margin-top:4px}
 .exp .line{grid-template-columns:150px minmax(0,1fr) 210px 24px}
 .exp .when{color:var(--mute);font-size:.94rem;padding-top:4px}
 .exp div.line{cursor:default}
@@ -175,6 +183,12 @@ a.line .mk:before,a.line .mk:after{display:none}
 footer{padding:28px 0;color:var(--mute);font-size:.9rem}
 
 @media(max-width:1000px){
+  .timeline{flex-direction:column;margin-bottom:44px}
+  .timeline li{flex:none;min-height:calc(var(--y)*18px);padding:0 0 14px 28px}
+  .timeline li:before{top:0;bottom:0;right:auto;width:8px;height:auto}
+  .timeline .yr{padding:0}
+  .timeline b{margin-top:2px}
+  .timeline .ph{margin-top:2px}
   .hero .wrap{grid-template-columns:minmax(0,1fr) 260px;gap:44px}
   .line,.exp .line{grid-template-columns:110px minmax(0,1fr) 170px 20px;gap:20px}
   .open-body{grid-template-columns:110px minmax(0,1fr);gap:20px;padding-right:40px}
