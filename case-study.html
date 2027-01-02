@@ -4,213 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case Study: AI-Powered Skills Intelligence — Jahangir Alam</title>
-<meta name="description" content="How a role-based capability framework and an AI-powered skills intelligence prototype turn skill gaps into personalised learning pathways. Interactive demo with sample data.">
+<meta name="description" content="How a role-based capability framework and an AI prototype show leaders which skill gaps to fund first. Challenge, solution, outcome and a short interactive demo with sample data.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Case Study: AI-Powered Skills Intelligence — Jahangir Alam">
+<meta property="og:description" content="How a role-based capability framework and an AI prototype show leaders which skill gaps to fund first. Challenge, solution, outcome and a short interactive demo with sample data.">
 <meta property="og:image" content="https://jahangir989.github.io/assets/og-image.png">
+<link rel="canonical" href="https://jahangir989.github.io/case-study.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f2">
+<script>(function(d){d.theme='light';d.palette='green';try{if(localStorage.getItem('theme')==='dark')d.theme='dark';if(localStorage.getItem('palette')==='navy')d.palette='navy'}catch(e){}})(document.documentElement.dataset)</script>
+<link rel="stylesheet" href="assets/site.css">
 <style>
-@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/Inter-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Playfair Display';font-style:italic;font-weight:500 700;font-display:swap;src:url(assets/fonts/PlayfairDisplay-italic.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Playfair Display';font-style:normal;font-weight:500 800;font-display:swap;src:url(assets/fonts/PlayfairDisplay-normal.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-
-:root{--bg:#0a1428;--bg2:#0e1b36;--panel:#111f3d;--line:rgba(255,255,255,.09);--gold:#c9a55c;--gold2:#e6c98a;--ink:#f4efe4;--mute:#9aa7c0;--teal:#3fd0c9;--red:#ff7a7a}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
-em{color:var(--gold)}.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
-section{padding:80px 0}
-.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:12px}
-.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
-h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:16px}
-p{color:#c4cde0;margin-bottom:16px}
-nav{padding:20px 0;border-bottom:1px solid var(--line)}nav .wrap{display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:1.2rem}.logo span{color:var(--gold)}
-.back{color:var(--gold2);font-size:.88rem;font-weight:600}
-header{padding:90px 0 50px;background:radial-gradient(ellipse at 80% 0,rgba(201,165,92,.14),transparent 55%)}
-h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;margin-bottom:22px}
-.sub{color:var(--mute);font-size:1.15rem;max-width:700px}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
-.meta div{background:var(--panel);padding:20px 22px;font-size:.88rem}.meta b{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-@media(max-width:800px){.meta{grid-template-columns:1fr 1fr}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:800px){.two{grid-template-columns:1fr}}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
-.box h3{font-family:Inter;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.box li{margin-left:18px;color:#c4cde0;margin-bottom:8px;font-size:.94rem}.box li::marker{color:var(--gold)}
-/* pipeline */
-.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;counter-reset:p}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;counter-increment:p}
-.step:before{content:counter(p);font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold);font-weight:800;display:block;line-height:1;margin-bottom:10px}
-.step:not(:last-child):after{content:"→";position:absolute;right:-14px;top:50%;color:var(--gold);z-index:2}
-.step b{display:block;margin-bottom:6px}.step span{font-size:.84rem;color:var(--mute)}
-@media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}.step:after{display:none}}
-/* walkthrough */
-.pipe .step{cursor:pointer;transition:.25s;font:inherit;text-align:left;color:inherit}
-.step:hover,.step.on{border-color:var(--gold);background:rgba(201,165,92,.08)}
-.step.on:before{text-shadow:0 0 18px rgba(201,165,92,.6)}
-.walk{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
-.walk-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.walk h3{font-family:Inter;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.walk .cap{color:#c4cde0;font-size:.94rem;margin:6px 0 18px;min-height:3em}
-.pbtn{background:none;border:1px solid var(--gold);color:var(--gold2);padding:8px 18px;border-radius:999px;font:600 .8rem Inter;cursor:pointer}.pbtn:hover{background:rgba(201,165,92,.1)}
-.wv{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}@media(max-width:700px){.wv{grid-template-columns:1fr}}
-.wv .row{animation:in .5s both}
-.wv .track .c{width:0}
-.chipx{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;color:var(--gold2);margin:0 6px 8px 0}
-.dots{display:flex;gap:8px;margin-top:18px}.dots i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.08);transition:.3s}.dots i.on{background:var(--gold)}
+.case-head{padding:72px 0 56px}
+.case-head h1{max-width:12em}
+.case-head .sub{max-width:34em}
+.results.three-up{grid-template-columns:repeat(3,1fr)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 40px;padding-top:20px;color:var(--mute);font-size:.94rem}
+.facts b{color:var(--ink);font-weight:600;margin-right:6px}
+.big{font:500 clamp(1.35rem,2.3vw,1.75rem)/1.35 var(--head);letter-spacing:-.01em;max-width:28em;text-wrap:pretty}
+.split .points{margin-top:26px;max-width:42em}
+.split .points li{color:var(--text2);margin-bottom:12px}
+.flow{margin-top:30px;border-top:1px solid var(--rule)}
+.flow li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--text2)}
+.flow b{color:var(--ink);font-weight:600}
 /* demo */
-.demo{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.demo-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{background:none;border:1px solid var(--line);color:var(--mute);padding:9px 18px;border-radius:999px;font:500 .84rem Inter;cursor:pointer;transition:.2s}
-.tabs button.on,.tabs button:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,165,92,.08)}
-.pill{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(63,208,201,.35);padding:5px 12px;border-radius:999px}
-.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}@media(max-width:850px){.demo-grid{grid-template-columns:1fr}}
-.row{margin-bottom:14px}.row .h{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:6px}
-.row .h .g{font-weight:600}.gap-hi{color:var(--red)}.gap-mid{color:var(--gold2)}.gap-ok{color:var(--teal)}
-.track{position:relative;height:8px;background:rgba(255,255,255,.07);border-radius:8px}
-.track .t{position:absolute;top:-4px;width:2px;height:16px;background:var(--gold);transition:left .8s}
-.track .c{height:100%;border-radius:8px;background:linear-gradient(90deg,#4f8cff,var(--teal));transition:width .8s}
-.recs{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
-.recs h4{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.rec{display:flex;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.02);animation:in .5s both}
-.rec i{font-style:normal;width:34px;height:34px;border-radius:50%;background:rgba(201,165,92,.12);color:var(--gold2);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
-.rec b{font-size:.92rem;display:block}.rec span{font-size:.78rem;color:var(--mute)}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-.note{font-size:.8rem;color:var(--mute);margin-top:18px}
-#rd{width:100%;height:auto}
-.cta{text-align:center;padding:80px 0 90px;background:radial-gradient(ellipse at 50% 100%,rgba(201,165,92,.14),transparent 60%)}
-.btn{display:inline-flex;padding:14px 28px;border-radius:999px;font-weight:600;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1428;margin:6px}
-.btn.g{background:none;color:var(--gold2);border:1px solid var(--gold)}
-footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mute);font-size:.82rem}
+#demo{background:var(--bg2)}
+#demo .intro{color:var(--text2);max-width:40em;margin:12px 0 28px}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.qs button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:14px 18px 16px 0;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--mute);font:600 1.12rem/1.35 Inter,sans-serif;cursor:pointer}
+.qs small{display:block;font-weight:400;font-size:.9rem;margin-bottom:3px}
+.qs button:hover{color:var(--ink)}
+.qs button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-top:32px;min-height:290px;align-items:start}
+.pane h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.pane p{color:var(--text2);margin-top:12px}
+.pick{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:16px}
+.pick button{min-height:44px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:500 .95rem Inter,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.row{margin-bottom:22px}
+.row .h{display:flex;justify-content:space-between;gap:14px;margin-bottom:8px}
+.row .h b{font-weight:600}.row .h span{color:var(--mute);font-size:.92rem;white-space:nowrap}
+.row .next{font-size:.94rem;margin-top:8px}
+.track{position:relative;height:8px;background:rgba(var(--fg),.13)}
+.track i{display:block;height:100%;background:var(--current)}
+.track u{position:absolute;top:-4px;width:3px;height:16px;background:var(--target);transform:translateX(-100%)}
+.note{color:var(--mute);font-size:.9rem;margin-top:26px}
+/* before and after */
+.ba{width:100%;border-collapse:collapse;margin-top:8px}
+.ba th,.ba td{text-align:left;vertical-align:top;padding:20px 28px 20px 0;border-bottom:1px solid var(--line)}
+.ba thead th{border-color:var(--rule);font-weight:600;padding-top:0}
+.ba tbody th{width:20%;font-weight:600}
+.ba td{width:40%;color:var(--mute)}
+.ba td+td{color:var(--ink)}
+.ba strong{font:600 1.5rem/1.2 var(--head);color:var(--accent);display:block;font-variant-numeric:lining-nums}
+.ba small{display:block;color:var(--copper);font-size:.88rem;font-weight:600;margin-top:5px}
+.more-rows summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font:600 1.25rem/1.3 var(--head)}
+.more-rows summary::-webkit-details-marker{display:none}
+.more-rows summary:after{content:"+";font:400 1.6rem/1 Inter,sans-serif}
+.more-rows details[open] summary:after{content:"\2212"}
+.more-rows ul{padding:0 0 22px;max-width:46em}
+.more-rows li{color:var(--text2)}.more-rows li b{color:var(--ink)}
+@media(max-width:800px){.pane{grid-template-columns:1fr;gap:30px}}
+@media(max-width:700px){
+  .case-head{padding:40px 0 36px}
+  .results.three-up{grid-template-columns:1fr}
+  .results.three-up div,.results.three-up div+div{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;padding:16px 0;border-left:0}
+  .results.three-up div+div{border-top:1px solid var(--line)}
+  .results.three-up dt{font-size:1.6rem}.results.three-up dd{margin:0}
+  .flow li{grid-template-columns:1fr;gap:2px}
+  .qs{grid-template-columns:1fr;border:0}
+  .qs button{border:0;border-left:3px solid var(--line);padding:10px 14px;margin:0;font-size:1.05rem}
+  .ba thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .ba,.ba tbody,.ba tr,.ba th,.ba td{display:block;width:auto}
+  .ba tbody tr{border-bottom:1px solid var(--line);padding:18px 0}
+  .ba tbody th,.ba td{width:auto;border:0;padding:0 0 6px}
+  .ba td:before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="index.html" class="logo">Jahangir<span>.</span>Alam</a><a class="back" href="index.html#ai">← Back to portfolio</a></div></nav>
-
-<header><div class="wrap">
-  <div class="eyebrow">Case Study · AI &amp; Skills Intelligence</div>
-  <h1>From skill gaps to <em>personalised pathways.</em></h1>
-  <p class="sub">How a role-based capability framework, and an AI-powered prototype built on top of it, can help an enterprise see where its workforce capability stands and what to do next.</p>
-  <div class="meta">
-    <div><b>Role</b>Strategy, framework design, prototype direction</div>
-    <div><b>Context</b>Global IT organisation · 2,000+ employees · 4 geographies</div>
-    <div><b>Built with</b>Claude Code, Power BI, Degreed, Workday Learning</div>
-    <div><b>Status</b>Framework in use · AI prototype at proof-of-concept</div>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main"><div class="wrap">
+  <a href="index.html" class="logo">Jahangir Alam</a>
+  <ul><li><a href="work.html">Work</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+  <div class="acts">
+    <button class="icb" id="palette" type="button" aria-label="Switch to navy and gold colours"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="half" d="M12 4a8 8 0 0 1 0 16z"/><circle class="ring" cx="12" cy="12" r="8"/></svg></button>
+    <button class="icb" id="theme" type="button" aria-label="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg></button>
+    <button class="icb" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="hc" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+</div>
+<div class="menu" id="menu"><a href="work.html">Work</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a><a href="case-study.html">Case study</a></div></nav>
+<main id="main">
+<header class="case-head"><div class="wrap">
+  <p class="role">Case study: AI and skills intelligence</p>
+  <h1>Know which skill gaps to fund first.</h1>
+  <p class="sub">I designed a capability framework and built an AI prototype that turn skills data into a clear decision: where to invest, for whom, and why.</p>
+  <div class="cta-row"><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#outcome">See the outcome</a></div>
 </div></header>
 
-<section><div class="wrap two">
-  <div class="box"><h3>The challenge</h3><ul>
-    <li>Learning investment was planned by course and platform, not by the capability the business actually needed.</li>
-    <li>No shared language linking roles, proficiency levels, assessments and certifications.</li>
-    <li>Reporting on skills and learning progress was manual, slow and spread across systems.</li></ul></div>
-  <div class="box"><h3>The approach</h3><ul>
-    <li>Define a role-based capability framework with clear proficiency levels.</li>
-    <li>Link each level to assessments, certifications and learning pathways.</li>
-    <li>Use AI to compare current against target capability and recommend next steps.</li>
-    <li>Consolidate skills and learning progress into one talent dashboard.</li></ul></div>
-</div></section>
+<div class="wrap">
+  <dl class="results three-up">
+    <div><dt>40%</dt><dd>less time spent on L&amp;D reporting</dd></div>
+    <div><dt>In use</dt><dd>one capability framework linking roles, skills and learning</dd></div>
+    <div><dt>Working</dt><dd>AI proof of concept that recommends what to learn next</dd></div>
+  </dl>
+  <div class="facts"><span><b>For</b>Global IT organisation, 2,000+ employees, 4 geographies</span><span><b>My role</b>Strategy, framework design, prototype direction</span><span><b>Built with</b>Claude Code, Power BI, Degreed, Workday Learning</span></div>
+</div>
 
-<section style="background:var(--bg2)"><div class="wrap">
-  <div class="eyebrow">How it works</div><h2>Four steps, <em>one loop.</em></h2>
-  <div class="pipe">
-    <div class="step" data-i="0" tabindex="0" role="button"><b>Map</b><span>Roles, skills and proficiency levels in a single framework.</span></div>
-    <div class="step" data-i="1" tabindex="0" role="button"><b>Assess</b><span>Capture current proficiency through assessments and certifications.</span></div>
-    <div class="step" data-i="2" tabindex="0" role="button"><b>Identify gaps</b><span>Compare current with target capability by role and team.</span></div>
-    <div class="step" data-i="3" tabindex="0" role="button"><b>Recommend</b><span>Match each gap to curated learning pathways and track progress.</span></div>
-  </div>
-  <div class="walk">
-    <div class="walk-top"><h3 id="wt">Click a step, or watch the loop</h3><button class="pbtn" id="play">▶ Play walkthrough</button></div>
-    <p class="cap" id="wc">Each step is shown with the same sample role as the demo below. Pick a step to see what the system does with the data.</p>
-    <div class="wv" id="wv"></div>
-    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<section id="challenge"><div class="wrap split">
+  <h2>Challenge</h2>
+  <div>
+    <p class="big">Learning investment was planned by course and platform, not by the capability the business needed.</p>
+    <ul class="points">
+      <li>Roles, proficiency levels, assessments and certifications had no shared language.</li>
+      <li>Skills assessments were snapshots, while roles, projects and tools kept changing.</li>
+      <li>Reporting was manual, slow and spread across systems.</li>
+    </ul>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="eyebrow">Interactive demo</div><h2>Try the <em>logic.</em></h2>
-  <p>Choose a role to see an example employee’s gap against the role’s target proficiency, and the pathways the system would recommend, ordered by gap size.</p>
-  <div class="demo">
-    <div class="demo-top"><div class="tabs" id="tabs"></div><span class="pill">Sample data · not real employees</span></div>
-    <div class="demo-grid">
-      <div><svg id="rd" viewBox="-40 0 480 360"></svg></div>
-      <div id="rows"></div>
-    </div>
-    <div class="recs"><h4>Recommended pathway, largest gap first</h4><div id="recs"></div></div>
-    <p class="note">Scale 0–5 (1 foundational · 3 proficient · 5 expert). Gold marker = role target. Skills, scores and pathways here are invented for demonstration.</p>
+<section id="solution" style="padding-top:0"><div class="wrap split">
+  <h2>Solution</h2>
+  <div>
+    <p class="big">One framework that defines what good looks like in each role, with AI to turn each gap into a next step.</p>
+    <ol class="flow" style="list-style:none">
+      <li><b>Map</b><span>Set the skills and target level for each role.</span></li>
+      <li><b>Assess</b><span>Capture current levels through assessments and certifications.</span></li>
+      <li><b>Find the gaps</b><span>Compare current with target, by role and team.</span></li>
+      <li><b>Recommend</b><span>Use AI to match each gap to a learning pathway and explain why.</span></li>
+      <li><b>Refresh</b><span>Review the profile when learning is completed or a project changes.</span></li>
+    </ol>
   </div>
 </div></section>
 
-<section style="background:var(--bg2)"><div class="wrap two">
-  <div class="box"><h3>Outcomes so far</h3><ul>
-    <li>A role-based capability framework linking proficiency, assessments, certifications and pathways.</li>
-    <li>A unified talent dashboard that reduced L&amp;D reporting time by 40%.</li>
-    <li>A working AI skills-intelligence proof of concept, prototyped hands-on with Claude Code.</li>
-    <li>Supports enterprise programs: 64% AI-literacy enrolment, 70%+ on-the-job skill application.</li></ul></div>
-  <div class="box"><h3>What I’d do next</h3><ul>
-    <li>Validate recommendations against manager and learner feedback.</li>
-    <li>Link capability data to workforce planning and internal mobility.</li>
-    <li>Add leadership-pipeline and succession views for talent management.</li>
-    <li>Measure the link between skill growth and business results.</li></ul></div>
+<section id="demo"><div class="wrap">
+  <h2>Ask it a question you would ask</h2>
+  <p class="intro">Pick the question closest to your job. The answers come from three sample employees, not real people.</p>
+  <div class="qs" id="qs">
+    <button type="button" aria-pressed="true"><small>L&amp;D or HR leader</small>Which gap should we fund first?</button>
+    <button type="button" aria-pressed="false"><small>Manager</small>Where is my team thin?</button>
+    <button type="button" aria-pressed="false"><small>Employee</small>What should I learn next?</button>
+  </div>
+  <div class="pane" id="pane" aria-live="polite"><p>This demo needs JavaScript. In the sample data, AI / GenAI Fluency is the gap to fund first: it is below target in all three roles.</p></div>
+  <p class="note">Levels run from 0 to 5. The upright marker shows the target. Skills, scores and pathways are invented, and the answers on this page follow fixed rules rather than live AI.</p>
 </div></section>
 
-<div class="cta"><div class="wrap">
-  <h2>Want to talk about <em>skills-based talent strategy?</em></h2>
-  <a class="btn" href="https://www.linkedin.com/in/jahangir989/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-</div></div>
-<footer>© <span id="yr"></span> Jahangir Alam · This page uses only illustrative sample data.</footer>
+<section id="outcome"><div class="wrap">
+  <div class="sec-head"><h2>Outcome</h2></div>
+  <table class="ba">
+    <thead><tr><th scope="col"><span hidden>Area</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Reporting</th><td data-l="Before">Manual, slow and spread across systems</td><td data-l="After"><strong>40% less reporting time</strong>Skills and learning progress in one talent dashboard</td></tr>
+      <tr><th scope="row">Shared language</th><td data-l="Before">Nothing linking roles, levels, assessments and certifications</td><td data-l="After">One role-based framework connecting all of them to learning pathways<small>In use</small></td></tr>
+      <tr><th scope="row">Investment decisions</th><td data-l="Before">Planned by course and platform</td><td data-l="After">Gaps ranked against what each role needs, each with a recommended pathway<small>Proof of concept</small></td></tr>
+    </tbody>
+  </table>
+  <p class="note">The framework also supports enterprise programs with 64% AI-literacy enrolment and 70%+ on-the-job skill application.</p>
+</div></section>
 
+<section id="details" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>For a closer look</h2></div>
+  <div class="ledger more-rows">
+    <details><summary>When to build, borrow or hire</summary><ul class="points">
+      <li><b>Build</b> when the gap is small, or shared across many roles. Example: one AI fluency programme for several teams.</li>
+      <li><b>Borrow</b> when the skill is already strong elsewhere in the organisation. Example: an internal move or a stretch project.</li>
+      <li><b>Hire</b> when the gap is large and urgent, with no internal match. Example: a requisition tied to a named skill.</li>
+      <li>This is the next design step, using the same skills data.</li></ul></details>
+    <details><summary>What AI does, and what people decide</summary><ul class="points">
+      <li><b>Rules find the gap.</b> Target level minus current level, so anyone can check the result.</li>
+      <li><b>AI matches the pathway</b> and writes the recommendation in words the learner can read.</li>
+      <li><b>People confirm.</b> Employees review their own profile and managers confirm it.</li></ul></details>
+    <details><summary>How it is designed to earn trust</summary><ul class="points">
+      <li><b>Explainable.</b> Every recommendation shows the current level, the target and the gap.</li>
+      <li><b>For development.</b> Skills data guides growth, not performance ratings.</li>
+      <li><b>Private.</b> What people can see depends on their role.</li>
+      <li>These principles guide the design. They are not all built into the proof of concept.</li></ul></details>
+    <details><summary>What I would do next</summary><ul class="points">
+      <li>Validate recommendations against manager and learner feedback.</li>
+      <li>Test the build, borrow or hire view with workforce planning and internal mobility.</li>
+      <li>Add leadership-pipeline and succession views for talent management.</li>
+      <li>Measure the link between skill growth and business results.</li></ul></details>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Facing the same question in your organisation?</h2>
+  <p>I’m happy to talk through how this could work for your teams.</p>
+  <div class="cta-row"><a class="btn" href="https://www.linkedin.com/in/jahangir989/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn ghost" href="work.html">See all work</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="yr">2027</span> Jahangir Alam, Hyderabad, India</div></footer>
+<script src="assets/site.js"></script>
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
+// Sample data. Every answer below is calculated from it.
 const roles={
  'Data Engineer':{s:['Cloud & Data Platforms','Data Modelling','AI / GenAI Fluency','Security & Governance','Stakeholder Communication','Automation & DevOps'],t:[4,4,3,3,3,4],c:[3,2,1,2,3,3],p:{'Cloud & Data Platforms':'Advanced data platform certification path','Data Modelling':'Data modelling practitioner pathway','AI / GenAI Fluency':'AI literacy path + hands-on GenAI lab','Security & Governance':'Data governance essentials','Stakeholder Communication':'Influencing without authority workshop','Automation & DevOps':'CI/CD for data pipelines'}},
  'IT Project Manager':{s:['Delivery & Agile Practice','Risk & Budget Control','AI / GenAI Fluency','Change Management','Stakeholder Communication','Data-Driven Reporting'],t:[4,4,3,4,4,3],c:[4,3,1,2,3,2],p:{'Delivery & Agile Practice':'Scaled agile practitioner refresh','Risk & Budget Control':'Financial stewardship for project leaders','AI / GenAI Fluency':'AI literacy path + AI for project work','Change Management':'Change management certification track','Stakeholder Communication':'Executive communication clinic','Data-Driven Reporting':'Dashboarding with Power BI'}},
  'Engineering Manager':{s:['Technical Depth','People Leadership','AI / GenAI Fluency','Strategic Planning','Coaching & Feedback','Business Acumen'],t:[4,5,4,4,4,3],c:[5,3,2,2,2,3],p:{'Technical Depth':'Architecture review circle','People Leadership':'Leadership development program','AI / GenAI Fluency':'AI for leaders + team adoption playbook','Strategic Planning':'Roadmapping and prioritisation workshop','Coaching & Feedback':'Coaching skills for managers','Business Acumen':'Business fundamentals for technologists'}}
 };
-let cur='Data Engineer';
-const tabs=document.getElementById('tabs');
-Object.keys(roles).forEach(r=>{const b=document.createElement('button');b.textContent=r;b.onclick=()=>{cur=r;render()};tabs.appendChild(b)});
-function pt(i,v,n,R){const a=2*Math.PI*i/n;return[200+Math.sin(a)*R*v/5,180-Math.cos(a)*R*v/5]}
-function render(){
- const d=roles[cur],n=d.s.length,R=125;
- [...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===cur));
- const poly=a=>a.map((v,i)=>pt(i,v,n,R).join(',')).join(' ');
- let h='';[1,2,3,4,5].forEach(l=>h+=`<polygon points="${poly(Array(n).fill(l))}" fill="none" stroke="rgba(255,255,255,${l==5?.14:.07})"/>`);
- d.s.forEach((t,i)=>{const[x,y]=pt(i,5,n,R),[lx,ly]=pt(i,6.3,n,R);h+=`<line x1="200" y1="180" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${lx}" y="${ly}" fill="#9aa7c0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" font-family="Inter">${t.length>18?t.replace(' & ',' &amp;\u200b '):t}</text>`});
- h+=`<polygon points="${poly(d.t)}" fill="rgba(201,165,92,.12)" stroke="#c9a55c" stroke-width="2" stroke-dasharray="5 4"/><polygon points="${poly(d.c)}" fill="rgba(63,208,201,.25)" stroke="#3fd0c9" stroke-width="2"/>`;
- document.getElementById('rd').innerHTML=h;
- const items=d.s.map((s,i)=>({s,t:d.t[i],c:d.c[i],g:d.t[i]-d.c[i]})).sort((a,b)=>b.g-a.g);
- document.getElementById('rows').innerHTML=items.map(x=>`<div class="row"><div class="h"><span>${x.s}</span><span class="g ${x.g>=2?'gap-hi':x.g==1?'gap-mid':'gap-ok'}">${x.g>0?'Gap '+x.g:'On target'}</span></div><div class="track"><div class="c" style="width:${x.c*20}%"></div><div class="t" style="left:${x.t*20}%"></div></div></div>`).join('');
- const gaps=items.filter(x=>x.g>0).slice(0,3);
- document.getElementById('recs').innerHTML=gaps.map((x,i)=>`<div class="rec" style="animation-delay:${i*.12}s"><i>${i+1}</i><div><b>${d.p[x.s]}</b><span>Closes: ${x.s} · ${x.c} → ${x.t}</span></div></div>`).join('')||'<p>No gaps: nominate for stretch assignments.</p>';
-}
-render();
-/* walkthrough */
-const WT=[['1 · Map','The role is defined once: the skills that matter and the target proficiency (0–5) for each. Gold chips show the target level.'],
-['2 · Assess','Assessments and certifications place the employee on the same scale. Bars fill to the current level.'],
-['3 · Identify gaps','Current is compared with target. The biggest gaps rise to the top and are colour-coded.'],
-['4 · Recommend','Each gap is matched to a curated pathway, largest gap first. This is the learner’s next-step plan.']];
-let ws=-1,wtimer=null;
-function walk(i){
- ws=i;const d=roles[cur];
- document.querySelectorAll('.step').forEach((e,k)=>e.classList.toggle('on',k===i));
- document.querySelectorAll('#dots i').forEach((e,k)=>e.classList.toggle('on',k<=i));
- document.getElementById('wt').textContent=WT[i][0]+' · '+cur;
- document.getElementById('wc').textContent=WT[i][1];
- const items=d.s.map((s,k)=>({s,t:d.t[k],c:d.c[k],g:d.t[k]-d.c[k]}));
- const sorted=[...items].sort((a,b)=>b.g-a.g);let h='';
- if(i===0)h=items.map(x=>`<span class="chipx">${x.s} · target ${x.t}</span>`).join('');
- if(i===1)h=items.map((x,k)=>`<div class="row" style="animation-delay:${k*.08}s"><div class="h"><span>${x.s}</span><span class="g">Level ${x.c}</span></div><div class="track"><div class="c" data-w="${x.c*20}"></div></div></div>`).join('');
- if(i===2)h=sorted.map((x,k)=>`<div class="row" style="animation-delay:${k*.08}s"><div class="h"><span>${x.s}</span><span class="g ${x.g>=2?'gap-hi':x.g==1?'gap-mid':'gap-ok'}">${x.g>0?'Gap '+x.g:'On target'}</span></div><div class="track"><div class="c" data-w="${x.c*20}"></div><div class="t" style="left:${x.t*20}%"></div></div></div>`).join('');
- if(i===3)h=sorted.filter(x=>x.g>0).slice(0,3).map((x,k)=>`<div class="rec" style="animation-delay:${k*.15}s"><i>${k+1}</i><div><b>${d.p[x.s]}</b><span>Closes: ${x.s} · ${x.c} → ${x.t}</span></div></div>`).join('');
- const wv=document.getElementById('wv');wv.innerHTML=h;
- requestAnimationFrame(()=>requestAnimationFrame(()=>wv.querySelectorAll('.c[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
-}
-function stopPlay(){clearInterval(wtimer);wtimer=null;document.getElementById('play').textContent='▶ Play walkthrough'}
-document.querySelectorAll('.step').forEach(e=>{const go=()=>{stopPlay();walk(+e.dataset.i)};e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}});
-document.getElementById('play').onclick=()=>{if(wtimer){stopPlay();return}document.getElementById('play').textContent='❚❚ Pause';walk(ws>=3||ws<0?0:ws+1);wtimer=setInterval(()=>{if(ws>=3){stopPlay();return}walk(ws+1)},3200)};
-const _r=render;render=function(){_r();if(ws>=0)walk(ws)};
+const names=Object.keys(roles),qs=[...document.getElementById('qs').children],pane=document.getElementById('pane');
+const items=r=>roles[r].s.map((s,i)=>({s,c:roles[r].c[i],t:roles[r].t[i],g:Math.max(0,roles[r].t[i]-roles[r].c[i]),p:roles[r].p[s]})).sort((a,b)=>b.g-a.g);
+const totals={};let missing=0;
+names.forEach(r=>items(r).forEach(x=>{if(!x.g)return;missing+=x.g;const k=totals[x.s]=totals[x.s]||{s:x.s,g:0,n:0};k.g+=x.g;k.n++}));
+const ranked=Object.values(totals).sort((a,b)=>b.g-a.g),top1=ranked[0];
+const bar=(name,val,w,t,next)=>`<div class="row"><div class="h"><b>${name}</b><span>${val}</span></div><div class="track"><i style="width:${w}%"></i>${t?`<u style="left:${t*20}%"></u>`:''}</div>${next?`<p class="next">${next}</p>`:''}</div>`;
+let role=names[0];
+const views=[
+ ()=>`<div><h3>Fund ${top1.s} first.</h3><p>It is below target in ${top1.n} of ${names.length} sample roles and makes up ${Math.round(top1.g/missing*100)}% of all the missing skill levels.</p><p>One shared programme can serve every role, instead of a separate one for each.</p></div><div>`+names.map(r=>{const x=items(r).find(x=>x.s===top1.s);return bar(r,`Level ${x.c}, needs ${x.t}`,x.c*20,x.t)}).join('')+'</div>',
+ ()=>`<div><h3>${top1.s} is the thinnest skill.</h3><p>Treating the ${names.length} sample employees as one team, it has the most levels missing against target.</p></div><div>`+ranked.slice(0,4).map(x=>bar(x.s,`${x.g} levels missing`,x.g/top1.g*100)).join('')+'</div>',
+ ()=>{const l=items(role),x=l[0];return `<div><div class="pick" role="group" aria-label="Sample role">${names.map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===role}">${r}</button>`).join('')}</div><h3>Start with “${x.p}”.</h3><p>${x.s} is at level ${x.c} and the role needs ${x.t}. No other gap in this profile is larger.</p></div><div>`+l.filter(x=>x.g).slice(0,3).map(x=>bar(x.s,`Level ${x.c}, needs ${x.t}`,x.c*20,x.t,x.p)).join('')+'</div>'}];
+const ask=i=>{qs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));pane.innerHTML=views[i]()};
+qs.forEach((b,i)=>b.addEventListener('click',()=>ask(i)));
+pane.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){role=b.dataset.r;ask(2);pane.querySelector(`[data-r="${role}"]`).focus()}});
+ask(0);
 </script>
 </body>
 </html>
